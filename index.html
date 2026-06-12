@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nimitha's Blog</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">📝 Nimitha's Blog</div>
+    <div class="nav-links" id="nav-links">
+      <span id="nav-user" class="nav-user"></span>
+      <button class="btn btn-outline" onclick="showPage('home')">Home</button>
+      <button class="btn btn-outline" id="btn-write" onclick="showPage('write')" style="display:none">✏️ Write</button>
+      <button class="btn btn-outline" id="btn-login" onclick="showPage('login')">Login</button>
+      <button class="btn btn-primary" id="btn-register" onclick="showPage('register')">Register</button>
+      <button class="btn btn-danger" id="btn-logout" onclick="logout()" style="display:none">Logout</button>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <h1>Welcome to Nimitha's Blog</h1>
+      <p>Read stories, share ideas, and connect with others.</p>
+    </div>
+    <div class="container">
+      <div class="section-header">
+        <h2>Latest Posts</h2>
+        <select id="filter-category" onchange="filterPosts()">
+          <option value="all">All Categories</option>
+          <option value="Technology">Technology</option>
+          <option value="Lifestyle">Lifestyle</option>
+          <option value="Travel">Travel</option>
+          <option value="Food">Food</option>
+          <option value="Education">Education</option>
+          <option value="General">General</option>
+        </select>
+      </div>
+      <div id="posts-grid" class="posts-grid">
+        <p class="loading">Loading posts...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN PAGE -->
+  <div id="page-login" class="page">
+    <div class="auth-container">
+      <div class="auth-box">
+        <h2>👋 Welcome Back</h2>
+        <p class="auth-sub">Login to your account</p>
+        <div id="login-error" class="error-msg" style="display:none"></div>
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="your@email.com" />
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Your password" />
+        <button class="btn btn-primary full-btn" onclick="login()">Login</button>
+        <p class="auth-switch">Don't have an account? <a onclick="showPage('register')">Register here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER PAGE -->
+  <div id="page-register" class="page">
+    <div class="auth-container">
+      <div class="auth-box">
+        <h2>🚀 Create Account</h2>
+        <p class="auth-sub">Join Nimitha's Blog today</p>
+        <div id="register-error" class="error-msg" style="display:none"></div>
+        <label>Full Name</label>
+        <input type="text" id="register-name" placeholder="Your full name" />
+        <label>Email</label>
+        <input type="email" id="register-email" placeholder="your@email.com" />
+        <label>Password</label>
+        <input type="password" id="register-password" placeholder="Min 6 characters" />
+        <button class="btn btn-primary full-btn" onclick="register()">Create Account</button>
+        <p class="auth-switch">Already have an account? <a onclick="showPage('login')">Login here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WRITE POST PAGE -->
+  <div id="page-write" class="page">
+    <div class="container">
+      <div class="write-box">
+        <h2>✏️ Write a New Post</h2>
+        <div id="write-error" class="error-msg" style="display:none"></div>
+        <div id="write-success" class="success-msg" style="display:none"></div>
+        <label>Post Title</label>
+        <input type="text" id="post-title" placeholder="Enter a catchy title..." />
+        <label>Category</label>
+        <select id="post-category">
+          <option value="General">General</option>
+          <option value="Technology">Technology</option>
+          <option value="Lifestyle">Lifestyle</option>
+          <option value="Travel">Travel</option>
+          <option value="Food">Food</option>
+          <option value="Education">Education</option>
+        </select>
+        <label>Content</label>
+        <textarea id="post-content" placeholder="Write your blog post here..." rows="10"></textarea>
+        <button class="btn btn-primary" onclick="createPost()">🚀 Publish Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINGLE POST PAGE -->
+  <div id="page-post" class="page">
+    <div class="container">
+      <button class="btn btn-outline back-btn" onclick="showPage('home')">← Back to Home</button>
+      <div id="single-post-content"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Designed & Built by <strong>Nimitha BC</strong> • Full-Stack Blog with Auth</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
